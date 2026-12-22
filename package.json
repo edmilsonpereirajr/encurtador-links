@@ -1,0 +1,13 @@
+{
+  "name": "atalho-encurtador",
+  "version": "1.0.0",
+  "description": "Encurtador de links com login e estatísticas de cliques. Node puro e SQLite, sem dependências.",
+  "private": true,
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT"
+}

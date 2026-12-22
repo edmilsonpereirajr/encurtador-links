@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atalho · encurtador de links</title>
+  <meta name="description" content="Encurte links, compartilhe e veja quantas pessoas clicaram, de onde vieram e em que aparelho." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#/" aria-label="Atalho, página inicial">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect width="24" height="24" rx="7" class="brand-bg"/><path d="M7 16.5 16.5 7.5M9.5 7.5h7v7" class="brand-arrow"/></svg>
+        <span>atalho</span>
+      </a>
+      <div class="top-actions">
+        <span id="userName" class="user-name" hidden></span>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Alternar tema">🌓</button>
+        <button id="logoutBtn" class="ghost" type="button" hidden>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Entrar / criar conta -->
+    <section id="authView" class="auth" hidden>
+      <div class="auth-intro">
+        <h1>Links curtos que mostram quem clicou.</h1>
+        <p>Cole um endereço longo, receba um link curto e acompanhe os cliques por dia, origem e aparelho.</p>
+      </div>
+      <form id="authForm" class="panel" novalidate>
+        <div class="seg" role="tablist" aria-label="Entrar ou criar conta">
+          <button type="button" role="tab" id="tabLogin" aria-selected="true">Entrar</button>
+          <button type="button" role="tab" id="tabRegister" aria-selected="false">Criar conta</button>
+        </div>
+        <label class="field" id="nameField" hidden>Nome
+          <input id="authName" type="text" autocomplete="name" maxlength="60" />
+        </label>
+        <label class="field">E-mail
+          <input id="authEmail" type="email" autocomplete="email" maxlength="254" required />
+        </label>
+        <label class="field">Senha
+          <input id="authPass" type="password" autocomplete="current-password" maxlength="128" required />
+          <span class="hint" id="passHint" hidden>Pelo menos 8 caracteres.</span>
+        </label>
+        <p class="form-error" id="authError" role="alert" hidden></p>
+        <button type="submit" class="btn wide" id="authSubmit">Entrar</button>
+      </form>
+    </section>
+
+    <!-- Painel -->
+    <section id="appView" hidden>
+      <section id="listView">
+        <form id="createForm" class="create" novalidate>
+          <label class="sr-only" for="urlInput">Endereço que você quer encurtar</label>
+          <div class="create-bar">
+            <input id="urlInput" type="text" inputmode="url" placeholder="Cole aqui o link longo" autocomplete="off" spellcheck="false" />
+            <button type="submit" class="btn" id="createBtn">Encurtar</button>
+          </div>
+          <details class="more" id="moreOpts">
+            <summary>Personalizar</summary>
+            <div class="more-grid">
+              <label class="field">Endereço curto
+                <span class="prefix"><span id="hostPrefix">atalho/</span><input id="slugInput" type="text" maxlength="32" placeholder="opcional" autocomplete="off" spellcheck="false" /></span>
+              </label>
+              <label class="field">Nome do link
+                <input id="titleInput" type="text" maxlength="80" placeholder="Para você se achar depois" />
+              </label>
+              <label class="field">Vale até
+                <input id="expiryInput" type="date" />
+              </label>
+            </div>
+          </details>
+          <p class="form-error" id="createError" role="alert" hidden></p>
+        </form>
+
+        <div id="result" class="result" hidden aria-live="polite">
+          <div>
+            <p class="result-label">Pronto! Seu link curto:</p>
+            <a id="resultUrl" class="mono result-url" target="_blank" rel="noopener"></a>
+          </div>
+          <button type="button" id="resultCopy" class="btn">Copiar</button>
+        </div>
+
+        <div id="summary" class="summary" hidden></div>
+
+        <div class="list-head" id="listHead" hidden>
+          <h2>Seus links</h2>
+          <label class="sr-only" for="filterInput">Buscar nos seus links</label>
+          <input id="filterInput" type="search" placeholder="Buscar" />
+        </div>
+        <ul id="links" class="links"></ul>
+        <p id="empty" class="empty" hidden>
+          Você ainda não tem links.<br />Cole um endereço acima e clique em <strong>Encurtar</strong>.
+        </p>
+      </section>
+
+      <section id="statsView" hidden></section>
+    </section>
+  </main>
+
+  <dialog id="editDialog">
+    <form id="editForm" method="dialog" novalidate>
+      <h2>Editar link</h2>
+      <p class="mono small" id="editSlug"></p>
+      <label class="field">Destino
+        <input id="editUrl" type="text" spellcheck="false" />
+      </label>
+      <label class="field">Nome do link
+        <input id="editTitle" type="text" maxlength="80" />
+      </label>
+      <label class="field">Vale até
+        <input id="editExpiry" type="date" />
+        <span class="hint">Deixe em branco para o link não expirar.</span>
+      </label>
+      <p class="form-error" id="editError" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="editCancel">Cancelar</button>
+        <button type="submit" class="btn">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog">
+    <form method="dialog">
+      <h2 id="confirmTitle">Apagar link?</h2>
+      <p id="confirmText"></p>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="confirmCancel">Cancelar</button>
+        <button type="button" class="btn danger" id="confirmOk">Apagar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <footer class="wrap foot">Feito por SantzzDev. Node.js puro e SQLite, sem dependências.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
